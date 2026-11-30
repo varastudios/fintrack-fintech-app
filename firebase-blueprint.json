@@ -1,0 +1,558 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User financial preferences and automation settings without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "JPY", "IDR"],
+          "maxLength": 8
+        },
+        "monthlyBudgetCap": {
+          "type": "number"
+        },
+        "netWorthBase": {
+          "type": "number"
+        },
+        "roundUpEnabled": {
+          "type": "boolean"
+        },
+        "payYourselfFirstEnabled": {
+          "type": "boolean"
+        },
+        "payYourselfFirstPct": {
+          "type": "number"
+        },
+        "autoSavedThisMonth": {
+          "type": "number"
+        },
+        "seeded": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "currency",
+        "monthlyBudgetCap",
+        "netWorthBase",
+        "roundUpEnabled",
+        "payYourselfFirstEnabled",
+        "payYourselfFirstPct",
+        "autoSavedThisMonth",
+        "seeded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document for the authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "verifiedTier": {
+          "type": "string",
+          "enum": ["Standard", "Verified Pro"],
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "verifiedTier", "createdAt", "updatedAt"]
+    },
+    "Account": {
+      "title": "Account",
+      "description": "Connected bank account, credit card, or investment account.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "institution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "last4": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 4,
+          "pattern": "^[0-9]{4}$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["checking", "credit", "savings", "investment"],
+          "maxLength": 20
+        },
+        "balance": {
+          "type": "number"
+        },
+        "rewardsRate": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "institution", "last4", "type", "balance", "rewardsRate", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Financial ledger transaction with optional split and receipt metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["expense", "income", "transfer"],
+          "maxLength": 16
+        },
+        "amount": {
+          "type": "number"
+        },
+        "netAmount": {
+          "type": "number"
+        },
+        "merchant": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Dining", "Shopping", "Groceries", "Transit", "Fun", "Bills", "Salary", "Invest", "Health & Well", "Technology", "Housing"],
+          "maxLength": 32
+        },
+        "accountId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "accountLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "dateIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["cleared", "pending"],
+          "maxLength": 16
+        },
+        "repeatCycle": {
+          "type": "string",
+          "enum": ["none", "weekly", "monthly"],
+          "maxLength": 16
+        },
+        "tags": {
+          "type": "array"
+        },
+        "memo": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "rewardsPoints": {
+          "type": "number"
+        },
+        "taxDeductibleNote": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "splitEnabled": {
+          "type": "boolean"
+        },
+        "splitMode": {
+          "type": "string",
+          "enum": ["equal", "itemized"],
+          "maxLength": 16
+        },
+        "receiptConfidence": {
+          "type": "number"
+        },
+        "receiptFilename": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "receiptImageUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "receiptSubtotal": {
+          "type": "number"
+        },
+        "receiptTax": {
+          "type": "number"
+        },
+        "receiptTip": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "type",
+        "amount",
+        "netAmount",
+        "merchant",
+        "description",
+        "category",
+        "accountId",
+        "accountLabel",
+        "dateIso",
+        "status",
+        "repeatCycle",
+        "tags",
+        "memo",
+        "rewardsPoints",
+        "taxDeductibleNote",
+        "splitEnabled",
+        "splitMode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TransactionSplit": {
+      "title": "TransactionSplit",
+      "description": "Participant split entry for a transaction.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["cardholder", "splitter"],
+          "maxLength": 20
+        },
+        "shareAmount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["paid", "settled", "pending"],
+          "maxLength": 20
+        },
+        "statusNote": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "role", "shareAmount", "status", "statusNote", "createdAt", "updatedAt"]
+    },
+    "ReceiptItem": {
+      "title": "ReceiptItem",
+      "description": "OCR scanned line item belonging to a transaction.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "price": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "quantity", "name", "price", "createdAt", "updatedAt"]
+    },
+    "Budget": {
+      "title": "Budget",
+      "description": "Category monthly spending limit.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "categoryKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "limitAmount": {
+          "type": "number"
+        },
+        "iconKey": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "categoryKey", "limitAmount", "iconKey", "createdAt", "updatedAt"]
+    },
+    "Vault": {
+      "title": "Vault",
+      "description": "Dedicated savings goal or target vault.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "targetAmount": {
+          "type": "number"
+        },
+        "currentAmount": {
+          "type": "number"
+        },
+        "apy": {
+          "type": "number"
+        },
+        "autoSaveMonthly": {
+          "type": "number"
+        },
+        "targetDateLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "iconKey": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "title",
+        "subtitle",
+        "targetAmount",
+        "currentAmount",
+        "apy",
+        "autoSaveMonthly",
+        "targetDateLabel",
+        "iconKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Fixed recurring subscription tracked for optimization.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "amount": {
+          "type": "number"
+        },
+        "billingCycle": {
+          "type": "string",
+          "enum": ["monthly", "yearly"],
+          "maxLength": 16
+        },
+        "colorHex": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "unusedDays": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "paused"],
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "amount", "billingCycle", "colorHex", "unusedDays", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public/non-PII user financial settings and preferences."
+    },
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII document containing user email and tier."
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/Account" },
+      "description": "User financial accounts and cards."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "User financial ledger transactions."
+    },
+    "/users/{userId}/transactions/{transactionId}/splits/{splitId}": {
+      "schema": { "$ref": "#/entities/TransactionSplit" },
+      "description": "Participant split entries for a transaction."
+    },
+    "/users/{userId}/transactions/{transactionId}/receiptItems/{itemId}": {
+      "schema": { "$ref": "#/entities/ReceiptItem" },
+      "description": "Itemized receipt lines scanned for a transaction."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/Budget" },
+      "description": "User monthly category budgets."
+    },
+    "/users/{userId}/vaults/{vaultId}": {
+      "schema": { "$ref": "#/entities/Vault" },
+      "description": "User savings goals and target vaults."
+    },
+    "/users/{userId}/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "User fixed recurring subscriptions."
+    }
+  }
+}

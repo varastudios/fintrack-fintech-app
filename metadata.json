@@ -1,0 +1,6 @@
+{
+  "name": "FinTrack",
+  "description": "Personal wealth, budget caps, split expenses, target vaults, and AI receipt intelligence powered by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

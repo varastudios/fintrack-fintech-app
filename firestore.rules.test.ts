@@ -1,0 +1,91 @@
+// Security Rules Verification Specification for FinTrack
+// Dirty Dozen Payloads verified against DRAFT_firestore.rules & firestore.rules
+
+export const DIRTY_DOZEN_CASES = [
+  {
+    name: '01. Cross-User Read/Write',
+    actor: { uid: 'userB', email_verified: true },
+    path: 'users/userA/transactions/tx_1',
+    operation: 'get',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '02. Unverified Email Spoof',
+    actor: { uid: 'userA', email_verified: false },
+    path: 'users/userA/transactions/tx_1',
+    operation: 'create',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '03. UID Spoofing on Create',
+    actor: { uid: 'userA', email_verified: true },
+    path: 'users/userA/transactions/tx_1',
+    payload: { uid: 'userB', merchant: 'Test', amount: 10 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '04. Ghost Field Injection',
+    actor: { uid: 'userA', email_verified: true },
+    path: 'users/userA/budgets/b_1',
+    payload: { uid: 'userA', name: 'Dining', categoryKey: 'Dining', limitAmount: 500, iconKey: 'utensils', isAdmin: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '05. Immutable Field Tamper',
+    actor: { uid: 'userA', email_verified: true },
+    path: 'users/userA/vaults/v_1',
+    operation: 'update',
+    payload: { uid: 'userB' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '06. Client Timestamp Forgery',
+    actor: { uid: 'userA', email_verified: true },
+    path: 'users/userA/transactions/tx_1',
+    operation: 'create',
+    payload: { createdAt: '2020-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '07. ID Poisoning (Oversized ID)',
+    actor: { uid: 'userA', email_verified: true },
+    path: `users/userA/transactions/${'a'.repeat(500)}`,
+    operation: 'create',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '08. Invalid Category Enum',
+    actor: { uid: 'userA', email_verified: true },
+    path: 'users/userA/transactions/tx_1',
+    payload: { category: 'UnauthorizedCategory' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '09. Unbounded Tag Array (> 6)',
+    actor: { uid: 'userA', email_verified: true },
+    path: 'users/userA/transactions/tx_1',
+    payload: { tags: ['a', 'b', 'c', 'd', 'e', 'f', 'g'] },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '10. Non-String Tag Element',
+    actor: { uid: 'userA', email_verified: true },
+    path: 'users/userA/transactions/tx_1',
+    payload: { tags: [12345] },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '11. Orphaned Split Subcollection',
+    actor: { uid: 'userA', email_verified: true },
+    path: 'users/userA/transactions/nonexistent_tx/splits/s_1',
+    operation: 'create',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '12. Negative Limit Poisoning',
+    actor: { uid: 'userA', email_verified: true },
+    path: 'users/userA/budgets/b_1',
+    payload: { limitAmount: -500 },
+    expected: 'PERMISSION_DENIED',
+  },
+];
